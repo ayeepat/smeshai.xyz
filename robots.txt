@@ -1,4 +1,4 @@
-# смэш AI — https://smeshai.com
+# смэш AI — https://smeshai.xyz
 # Помощник для электронного журнала
 
 User-agent: *
@@ -49,4 +49,4 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-Sitemap: https://smeshai.com/sitemap.xml
+Sitemap: https://smeshai.xyz/sitemap.xml
