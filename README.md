@@ -1,7 +1,7 @@
 # СМЭШ AI product site
 
 Статический HTML/CSS/JavaScript-сайт без шага сборки. Production:
-https://smeshai.xyz/.
+https://smeshai.com/.
 
 ## Локальный запуск
 
@@ -46,7 +46,7 @@ Privacy, agreement и AI page должны совпадать с фактиче�
 
 ## Деплой
 
-GitHub Pages публикует ветку main из корня. CNAME закрепляет smeshai.xyz, а
+GitHub Pages публикует ветку main из корня. CNAME закрепляет smeshai.com, а
 .nojekyll отдаёт файлы без Jekyll. URL страниц оформлены папками с index.html;
 внутренние ссылки используют абсолютные пути со слэшем.
 
