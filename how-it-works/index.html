@@ -32,12 +32,13 @@
   <link rel="alternate" hreflang="ru-RU" href="https://smeshai.xyz/how-it-works/" />
   <link rel="alternate" hreflang="x-default" href="https://smeshai.xyz/how-it-works/" />
   <link rel="stylesheet" href="/styles/theme.css?v=2" />
-  <link rel="stylesheet" href="/styles/site.css?v=3" />
+  <link rel="stylesheet" href="/styles/site.css?v=7" />
   <link rel="stylesheet" href="/styles/glass.css?v=2" />
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/scene.js?v=2" defer></script>
   <script src="/scripts/glass.js" defer></script>
   <script src="/scripts/media.js" defer></script>
+  <script src="/scripts/steps-sync.js" defer></script>
   <script src="/scripts/menu.js" defer></script>
   <script src="/scripts/fx.js" defer></script>
   <noscript>
@@ -124,56 +125,48 @@
   <main>
     <section class="section">
       <div class="wrap">
-        <div class="split">
-          <div class="split-text">
-            <span class="overline">За 4 шага</span>
-            <h1 class="display">Поставили и <em>сразу работаете</em>.</h1>
-            <p class="lede">
-              смэш AI не требует входа в отдельный аккаунт. Расширение работает
-              прямо в вашей вкладке электронного журнала — той самой, где вы уже вошли.
-            </p>
+        <div class="hiw-head">
+          <span class="overline">За 4 шага</span>
+          <h1 class="display">Поставили и <em>сразу работаете</em>.</h1>
+          <p class="lede">
+            смэш AI не требует входа в отдельный аккаунт. Расширение работает
+            прямо в вашей вкладке электронного журнала — той самой, где вы уже вошли.
+          </p>
+        </div>
 
-            <div class="steps">
-              <div class="step" data-reveal>
-                <div class="step-num">1</div>
-                <div>
-                  <h3>Установите расширение</h3>
-                  <p>Выберите Chrome, Microsoft Edge, Яндекс Браузер или Firefox на <a href="/install/">странице установки</a>. Затем добавьте смэш AI из магазина, указанного в инструкции.</p>
-                </div>
-              </div>
-              <div class="step" data-reveal style="--rd: 1">
-                <div class="step-num">2</div>
-                <div>
-                  <h3>Откройте электронный журнал</h3>
-                  <p>Перейдите на страницу домашних заданий в журнале — в той вкладке, где вы уже вошли. Логиниться куда-то ещё не нужно.</p>
-                </div>
-              </div>
-              <div class="step" data-reveal style="--rd: 2">
-                <div class="step-num">3</div>
-                <div>
-                  <h3>Нажмите на иконку смэш AI</h3>
-                  <p>Расширение покажет неделю домашек, разбитую по дням. Ближайший день уже раскрыт.</p>
-                </div>
-              </div>
-              <div class="step" data-reveal style="--rd: 3">
-                <div class="step-num">4</div>
-                <div>
-                  <h3>Нажмите «Решить»</h3>
-                  <p>Ответ откроется в большом окне и печатается прямо на глазах. Слева список уроков за неделю, между ними можно переключаться.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="cta-row" style="margin-top: 36px;">
-              <a href="/install/" class="btn btn-primary">Поставить смэш AI</a>
-              <a href="/pricing/" class="btn btn-ghost">Посмотреть тарифы</a>
+        <div class="hiw-grid">
+          <ol class="hiw-rail" data-steps-for="hiwVideo" data-reveal>
+            <li class="hiw-step" data-at="0">
+              <span class="hiw-step-num">1</span>
+              <h3>Установите расширение</h3>
+              <p>Выберите Chrome, Microsoft Edge, Яндекс Браузер или Firefox на <a href="/install/">странице установки</a>. Затем добавьте смэш AI из магазина, указанного в инструкции.</p>
+            </li>
+            <li class="hiw-step" data-at="2.07">
+              <span class="hiw-step-num">2</span>
+              <h3>Откройте электронный журнал</h3>
+              <p>Перейдите на страницу домашних заданий в журнале — в той вкладке, где вы уже вошли. Логиниться куда-то ещё не нужно.</p>
+            </li>
+            <li class="hiw-step" data-at="3.53">
+              <span class="hiw-step-num">3</span>
+              <h3>Нажмите на иконку смэш AI</h3>
+              <p>Расширение покажет неделю домашек, разбитую по дням. Ближайший день уже раскрыт.</p>
+            </li>
+            <li class="hiw-step" data-at="5.9">
+              <span class="hiw-step-num">4</span>
+              <h3>Нажмите «Решить»</h3>
+              <p>Ответ откроется в большом окне и печатается прямо на глазах. Слева список уроков за неделю, между ними можно переключаться.</p>
+            </li>
+          </ol>
+          <div class="hiw-media" data-reveal>
+            <div class="frame">
+              <video id="hiwVideo" src="/assets/video/how-it-works-demo.mp4" poster="/assets/video/how-it-works-demo.jpg" width="1600" height="1000" data-autoplay loop muted playsinline preload="metadata" aria-label="Четыре шага: значок смэш AI в браузере, журнал с домашкой, окно расширения с неделей заданий и ответ, который печатается в большом окне"></video>
             </div>
           </div>
-          <div class="device-wrap">
-            <div class="device float">
-              <video src="/assets/video/popup.mp4" poster="/assets/video/popup.jpg" width="641" height="1000" data-autoplay loop muted playsinline preload="metadata" aria-label="Окно смэш AI: домашка на неделю, разбитая по дням"></video>
-            </div>
-          </div>
+        </div>
+
+        <div class="cta-row hiw-cta">
+          <a href="/install/" class="btn btn-primary">Поставить смэш AI</a>
+          <a href="/pricing/" class="btn btn-ghost">Посмотреть тарифы</a>
         </div>
       </div>
     </section>
