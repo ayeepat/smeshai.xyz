@@ -5,6 +5,13 @@
   var STORAGE_KEY = "smeshCheckoutSessionV1";
   var SESSION_TOKEN_RE = /^[A-Za-z0-9_-]{50}$/;
   var POLL_INTERVAL_MS = 2000;
+  // Plan codes the checkout server accepts. «Плюс» keeps the server's original
+  // "month" code; pricing links use ?plan=plus and ?plan=pro.
+  var PLAN_NAMES = { month: "Плюс", pro: "Про" };
+
+  function isPlanCode(code) {
+    return code === "month" || code === "pro";
+  }
 
   var root = document.querySelector("[data-checkout-root]");
   if (!root) return;
@@ -43,7 +50,7 @@
     try {
       var parsed = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
       if (!parsed || !SESSION_TOKEN_RE.test(String(parsed.token || ""))) return null;
-      if (!parsed.plan || !["month", "school"].includes(parsed.plan.code)) return null;
+      if (!parsed.plan || !isPlanCode(parsed.plan.code)) return null;
       return parsed;
     } catch (_) {
       return null;
@@ -52,7 +59,8 @@
 
   function selectedPlanFromPage() {
     var requested = new URLSearchParams(location.search).get("plan");
-    if (requested === "month" || requested === "school") return requested;
+    if (requested === "plus" || requested === "month") return "month";
+    if (requested === "pro") return "pro";
     var stored = readStoredSession();
     return stored && stored.plan ? stored.plan.code : "month";
   }
@@ -80,7 +88,7 @@
     return !!(
       value && value.ok !== false && SESSION_TOKEN_RE.test(String(value.token || "")) &&
       /^\d+$/.test(String(value.order_id || "")) &&
-      value.plan && (value.plan.code === "month" || value.plan.code === "school") &&
+      value.plan && isPlanCode(value.plan.code) &&
       Number.isSafeInteger(Number(value.plan.price_kopecks)) &&
       Number(value.plan.price_kopecks) > 0 &&
       Number.isSafeInteger(Number(value.plan.duration_days)) &&
@@ -140,7 +148,6 @@
 
   function duration(days) {
     if (Number(days) === 30) return "30 дней";
-    if (Number(days) === 273) return "9 месяцев";
     return String(days) + " дн.";
   }
 
@@ -164,7 +171,7 @@
   }
 
   function renderPlan(plan) {
-    planName.textContent = plan.code === "school" ? "Учебный период" : "30 дней";
+    planName.textContent = "Тариф «" + PLAN_NAMES[plan.code] + "»";
     planPrice.textContent = rubles(plan.price_kopecks);
     planDuration.textContent = duration(plan.duration_days);
     promoBadge.hidden = !plan.promo_applied;
@@ -295,6 +302,9 @@
     }
     if (error && (error.reason === "bad_promo" || error.reason === "promo_not_applicable")) {
       return "Промокод не найден или не подходит к этому тарифу.";
+    }
+    if (error && (error.reason === "bad_plan" || error.reason === "plan_unavailable")) {
+      return "Этот тариф пока нельзя оплатить. Попробуйте позже или напишите в поддержку: support@smeshai.xyz.";
     }
     if (error && error.reason === "checkout_config") {
       return "Оплата временно недоступна. Мы уже занимаемся настройкой.";

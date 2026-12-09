@@ -87,7 +87,8 @@
   function showDetails(value) {
     if (!value || !value.plan) return;
     details.hidden = false;
-    plan.textContent = value.plan.code === "school" ? "Учебный период — 9 месяцев" : "Доступ на 30 дней";
+    plan.textContent = value.plan.code === "pro" ? "Про — доступ на 30 дней"
+      : value.plan.code === "month" ? "Плюс — доступ на 30 дней" : "Доступ на 30 дней";
     price.textContent = rubles(value.plan.price_kopecks);
     if (/^\d+$/.test(String(value.order_id || ""))) {
       orderRow.hidden = false;

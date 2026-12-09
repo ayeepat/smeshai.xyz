@@ -1044,8 +1044,111 @@ button.hiw-step-num { cursor: pointer; }
   display: flex; gap: 10px; align-items: start;
   font-size: 14.5px; color: var(--text);
 }
-.tier li svg { color: var(--accent); margin-top: 3px; }
+.tier li svg { color: var(--accent); margin-top: 3px; flex: none; }
+.tier li strong { font-weight: 700; }
+.tier-li-note { color: var(--secondary); }
 .tier .btn { margin-top: auto; width: 100%; }
+/* «Плюс» shows ads: said plainly on the card, above the buy button */
+.tier-note {
+  display: flex; gap: 10px; align-items: start;
+  margin: -8px 0 24px; padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--hover);
+  color: var(--secondary);
+  font-size: 13.5px; line-height: 1.5;
+}
+.tier-note svg { flex: none; margin-top: 2px; color: var(--tertiary); }
+.tier-more {
+  align-self: flex-start;
+  margin: -12px 0 24px;
+  color: var(--accent-press);
+  font-size: 13.5px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px;
+}
+.tier-more:hover { color: var(--accent); }
+/* «Про» before launch: an intentional, non-interactive slot where the buy
+   button goes — not a faded, broken-looking button */
+.tier-soon {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; margin: auto 0 0;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-press);
+  font-size: 14.5px; font-weight: 700;
+}
+.tier-soon svg { flex: none; }
+
+/* ---- «Что добавляет Про»: each card opens with a tiny echo of the real UI */
+.pro-demo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px;
+  min-height: 112px;
+  margin: -22px -22px 20px; padding: 20px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--separator);
+}
+.pro-demo-run { display: flex; gap: 5px; }
+.pro-demo-run i {
+  width: 30px; height: 6px; border-radius: 3px;
+  background: var(--accent);
+}
+.pro-demo-chip,
+.pro-demo--steps span,
+.pro-demo-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--separator);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.pro-demo-chip { padding: 8px 12px; border-radius: var(--r-md); }
+.pro-demo-chip svg { color: var(--green); }
+.pro-demo--steps { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.pro-demo--steps span { padding: 6px 10px; border-radius: var(--r-sm); }
+.pro-demo--steps span.is-answer {
+  background: var(--accent); color: var(--on-accent); border-color: transparent;
+}
+.pro-demo--steps svg, .pro-demo--stealth > svg { color: var(--accent); flex: none; }
+.pro-demo--stealth { flex-direction: row; gap: 14px; }
+.pro-demo-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--accent-soft-strong);
+}
+.pro-demo-pill { padding: 8px 14px 8px 11px; border-radius: var(--r-pill); }
+.pro-demo-pill .pro-demo-dot { width: 8px; height: 8px; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the run bar fills segment by segment once the card is revealed */
+  .js .pro-feature .pro-demo-run i { transform-origin: left; transform: scaleX(0.001); }
+  .js .pro-feature.is-in .pro-demo-run i { transform: none; transition: transform .35s var(--ease); }
+  .js .pro-feature.is-in .pro-demo-run i:nth-child(1) { transition-delay: .35s; }
+  .js .pro-feature.is-in .pro-demo-run i:nth-child(2) { transition-delay: .55s; }
+  .js .pro-feature.is-in .pro-demo-run i:nth-child(3) { transition-delay: .75s; }
+  .js .pro-feature.is-in .pro-demo-run i:nth-child(4) { transition-delay: .95s; }
+}
+
+/* ---- «Про» marker beside features that need the Pro plan --------------- */
+.pro-tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 10.5px; font-weight: 700; line-height: 1.3;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pro-note {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 20px; padding: 6px 14px 6px 6px;
+  border-radius: var(--r-pill);
+  background: var(--glass-strong, var(--card));
+  border: 1px solid var(--separator);
+  color: var(--text);
+  font-size: 13.5px; font-weight: 600;
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.pro-note svg { color: var(--accent); flex: none; }
+.pro-note:hover { border-color: var(--accent); transform: translateY(-1px); }
 .promo-form {
   margin: 0 0 16px;
   padding-top: 16px;

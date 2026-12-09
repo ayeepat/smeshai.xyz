@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="ru-RU" href="https://smeshai.xyz/home/" />
   <link rel="alternate" hreflang="x-default" href="https://smeshai.xyz/home/" />
   <link rel="stylesheet" href="/styles/theme.css?v=2" />
-  <link rel="stylesheet" href="/styles/site.css?v=7" />
+  <link rel="stylesheet" href="/styles/site.css?v=9" />
   <link rel="stylesheet" href="/styles/glass.css?v=2" />
   <script src="/scripts/theme.js"></script>
   <script src="/scripts/scene.js?v=2" defer></script>
@@ -89,8 +89,8 @@
         "description": "Браузерное расширение, которое решает домашние задания из электронного журнала: отвечает на тесты, само подгружает вложения и находит ГДЗ по учебникам.",
         "publisher": { "@id": "https://smeshai.xyz/#organization" },
         "offers": [
-          { "@type": "Offer", "name": "Месяц", "price": "149", "priceCurrency": "RUB", "description": "До 150 решений в день, помощь с тестами и авто-ГДЗ" },
-          { "@type": "Offer", "name": "9 месяцев", "price": "999", "priceCurrency": "RUB", "description": "Доступ на 9 месяцев учебного периода" }
+          { "@type": "Offer", "name": "Плюс", "price": "149", "priceCurrency": "RUB", "description": "До 150 решений в день, помощь с тестами и авто-ГДЗ на 30 дней" },
+          { "@type": "Offer", "name": "Про", "price": "349", "priceCurrency": "RUB", "description": "Всё из тарифа «Плюс» без рекламы, «Решить всё», режим обучения и режим невидимки на 30 дней" }
         ]
       }
     ]
@@ -334,6 +334,12 @@
           <span class="eyebrow">Решить всё</span>
           <h2 id="solve-all-title">Вся неделя за одно нажатие</h2>
           <p>Кнопка «Решить всё» стоит прямо в журнале. смэш AI сам проходит задания по очереди: отвечает на тесты, находит номера в ГДЗ и решает файлы учителя.</p>
+          <!-- Запуск «Про»: текст → «Только в тарифе «Про» · 349 ₽ в месяц» -->
+          <a class="pro-note" href="/pricing/#pro">
+            <span class="pro-tag">Про</span>
+            Скоро войдёт в тариф «Про»
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
         <div class="solve-all-media" data-reveal>
           <div class="frame">
